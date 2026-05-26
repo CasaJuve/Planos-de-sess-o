@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gestão de Grupos</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+</head>
+<body>
+
+  <header>
+    <h1>Gestão de Grupos</h1>
+    <button id="openModalBtn">+ Criar Grupo</button>
+  </header>
+
+  <main>
+    <div id="groupsContainer" class="groups-grid">
+      <div class="empty-card">
+        <h2>Nenhum grupo criado</h2>
+      </div>
+    </div>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+
+      <h2>Criar Grupo</h2>
+
+      <input type="text" id="groupName" placeholder="Nome do grupo">
+      <input type="text" id="leader" placeholder="Animador">
+      <input type="text" id="location" placeholder="Local da reunião">
+
+      <textarea id="participants" placeholder="Participantes separados por vírgula"></textarea>
+
+      <div id="daysContainer">
+        <p class="days-label">Dias e horários da reunião</p>
+
+        <div class="day-row">
+          <label class="day-check"><input type="checkbox" name="dayOption" value="Segunda"> Segunda</label>
+          <div class="day-times hidden" id="times-Segunda">
+            <div class="time-picker-small">
+              <span>Início</span>
+              <input class="time-input" id="startHour-Segunda" placeholder="--" maxlength="2">
+              <span>:</span>
+              <input class="time-input" id="startMin-Segunda" placeholder="--" maxlength="2">
+            </div>
+            <div class="time-picker-small">
+              <span>Fim</span>
+              <input class="time-input" id="endHour-Segunda" placeholder="--" maxlength="2">
+              <span>:</span>
+              <input class="time-input" id="endMin-Segunda" placeholder="--" maxlength="2">
+            </div>
+          </div>
+        </div>
+
+        <div class="day-row">
+          <label class="day-check"><input type="checkbox" name="dayOption" value="Terça"> Terça</label>
+          <div class="day-times hidden" id="times-Terça">
+            <div class="time-picker-small">
+              <span>Início</span>
+              <input class="time-input" id="startHour-Terça" placeholder="--" maxlength="2">
+              <span>:</span>
+              <input class="time-input" id="startMin-Terça" placeholder="--" maxlength="2">
+            </div>
+            <div class="time-picker-small">
+              <span>Fim</span>
+              <input class="time-input" id="endHour-Terça" placeholder="--" maxlength="2">
+              <span>:</span>
+              <input class="time-input" id="endMin-Terça" placeholder="--" maxlength="2">
+            </div>
+          </div>
+        </div>
+
+        <div class="day-row">
+          <label class="day-check"><input type="checkbox" name="dayOption" value="Quarta"> Quarta</label>
+          <div class="day-times hidden" id="times-Quarta">
+            <div class="time-picker-small">
+              <span>Início</span>
+              <input class="time-input" id="startHour-Quarta" placeholder="--" maxlength="2">
+              <span>:</span>
+              <input class="time-input" id="startMin-Quarta" placeholder="--" maxlength="2">
+            </div>
+            <div class="time-picker-small">
+              <span>Fim</span>
+              <input class="time-input" id="endHour-Quarta" placeholder="--" maxlength="2">
+              <span>:</span>
+              <input class="time-input" id="endMin-Quarta" placeholder="--" maxlength="2">
+            </div>
+          </div>
+        </div>
+
+        <div class="day-row">
+          <label class="day-check"><input type="checkbox" name="dayOption" value="Quinta"> Quinta</label>
+          <div class="day-times hidden" id="times-Quinta">
+            <div class="time-picker-small">
+              <span>Início</span>
+              <input class="time-input" id="startHour-Quinta" placeholder="--" maxlength="2">
+              <span>:</span>
+              <input class="time-input" id="startMin-Quinta" placeholder="--" maxlength="2">
+            </div>
+            <div class="time-picker-small">
+              <span>Fim</span>
+              <input class="time-input" id="endHour-Quinta" placeholder="--" maxlength="2">
+              <span>:</span>
+              <input class="time-input" id="endMin-Quinta" placeholder="--" maxlength="2">
+            </div>
+          </div>
+        </div>
+
+        <div class="day-row">
+          <label class="day-check"><input type="checkbox" name="dayOption" value="Sexta"> Sexta</label>
+          <div class="day-times hidden" id="times-Sexta">
+            <div class="time-picker-small">
+              <span>Início</span>
+              <input class="time-input" id="startHour-Sexta" placeholder="--" maxlength="2">
+              <span>:</span>
+              <input class="time-input" id="startMin-Sexta" placeholder="--" maxlength="2">
+            </div>
+            <div class="time-picker-small">
+              <span>Fim</span>
+              <input class="time-input" id="endHour-Sexta" placeholder="--" maxlength="2">
+              <span>:</span>
+              <input class="time-input" id="endMin-Sexta" placeholder="--" maxlength="2">
+            </div>
+          </div>
+        </div>
+
+        <div class="day-row">
+          <label class="day-check"><input type="checkbox" name="dayOption" value="Sábado"> Sábado</label>
+          <div class="day-times hidden" id="times-Sábado">
+            <div class="time-picker-small">
+              <span>Início</span>
+              <input class="time-input" id="startHour-Sábado" placeholder="--" maxlength="2">
+              <span>:</span>
+              <input class="time-input" id="startMin-Sábado" placeholder="--" maxlength="2">
+            </div>
+            <div class="time-picker-small">
+              <span>Fim</span>
+              <input class="time-input" id="endHour-Sábado" placeholder="--" maxlength="2">
+              <span>:</span>
+              <input class="time-input" id="endMin-Sábado" placeholder="--" maxlength="2">
+            </div>
+          </div>
+        </div>
+
+        <div class="day-row">
+          <label class="day-check"><input type="checkbox" name="dayOption" value="Domingo"> Domingo</label>
+          <div class="day-times hidden" id="times-Domingo">
+            <div class="time-picker-small">
+              <span>Início</span>
+              <input class="time-input" id="startHour-Domingo" placeholder="--" maxlength="2">
+              <span>:</span>
+              <input class="time-input" id="startMin-Domingo" placeholder="--" maxlength="2">
+            </div>
+            <div class="time-picker-small">
+              <span>Fim</span>
+              <input class="time-input" id="endHour-Domingo" placeholder="--" maxlength="2">
+              <span>:</span>
+              <input class="time-input" id="endMin-Domingo" placeholder="--" maxlength="2">
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <button id="saveGroupBtn">Guardar Grupo</button>
+      <button id="closeModalBtn" class="close-btn">Fechar</button>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
